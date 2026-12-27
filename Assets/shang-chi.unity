@@ -612,6 +612,7 @@ GameObject:
   - component: {fileID: 873582681}
   - component: {fileID: 873582684}
   - component: {fileID: 873582683}
+  - component: {fileID: 873582685}
   m_Layer: 3
   m_Name: box 4
   m_TagString: Box
@@ -807,6 +808,26 @@ DistanceJoint2D:
   m_AutoConfigureDistance: 1
   m_Distance: 0.79
   m_MaxDistanceOnly: 1
+--- !u!257 &873582685
+TargetJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873582676}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 1
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_Anchor: {x: 0, y: 0}
+  m_Target: {x: -1.51, y: 0.44}
+  m_AutoConfigureTarget: 0
+  m_MaxForce: 150
+  m_DampingRatio: 0.7
+  m_Frequency: 3
 --- !u!1 &891193902
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1184,7 @@ GameObject:
   - component: {fileID: 1349347584}
   - component: {fileID: 1349347590}
   - component: {fileID: 1349347589}
+  - component: {fileID: 1349347591}
   m_Layer: 3
   m_Name: box 3
   m_TagString: Box
@@ -1358,6 +1380,26 @@ DistanceJoint2D:
   m_AutoConfigureDistance: 1
   m_Distance: 0.79999995
   m_MaxDistanceOnly: 1
+--- !u!257 &1349347591
+TargetJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349347583}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 1
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_Anchor: {x: 0, y: 0}
+  m_Target: {x: -1.51, y: 1.23}
+  m_AutoConfigureTarget: 0
+  m_MaxForce: 150
+  m_DampingRatio: 0.7
+  m_Frequency: 3
 --- !u!1 &1404197131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1506,6 +1548,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1455380419}
   - component: {fileID: 1455380420}
+  - component: {fileID: 1455380421}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1544,6 +1587,25 @@ MonoBehaviour:
   - {fileID: 873582676}
   - {fileID: 1349347583}
   - {fileID: 1989906025}
+--- !u!114 &1455380421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455380418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89bd5bd7aa4b81843bbde6c4896c8bf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChainControl
+  boxes:
+  - {fileID: 1646135421}
+  - {fileID: 1989906025}
+  - {fileID: 1349347583}
+  - {fileID: 873582676}
+  limitX: 6.5
+  limitY: 4.5
 --- !u!1 &1646135421
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,7 +1750,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0.46703148, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1739,7 +1801,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1646135421}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9e241fc92ca0d049aa8ff9d25fef2b9, type: 3}
   m_Name: 
@@ -1759,6 +1821,7 @@ GameObject:
   - component: {fileID: 1989906026}
   - component: {fileID: 1989906032}
   - component: {fileID: 1989906031}
+  - component: {fileID: 1989906033}
   m_Layer: 3
   m_Name: box 2
   m_TagString: Box
@@ -1954,6 +2017,26 @@ DistanceJoint2D:
   m_AutoConfigureDistance: 1
   m_Distance: 0.79999995
   m_MaxDistanceOnly: 1
+--- !u!257 &1989906033
+TargetJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989906025}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 1
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_Anchor: {x: 0, y: 0}
+  m_Target: {x: -1.51, y: 2.03}
+  m_AutoConfigureTarget: 0
+  m_MaxForce: 150
+  m_DampingRatio: 0.7
+  m_Frequency: 3
 --- !u!1 &2019732209
 GameObject:
   m_ObjectHideFlags: 0
