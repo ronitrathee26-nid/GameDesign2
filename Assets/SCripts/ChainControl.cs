@@ -5,14 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class ChainControl : MonoBehaviour
 {
-    public List<GameObject> boxes;
+    public List<GameObject> boxes;    // leader, box 2, box 3, box 4
     public Collider2D[] walls;
     public float limitX = 6.5f, limitY = 4.5f;
     public float followForce = 150f, stickForce = 600f;
 
     [Header("Pickup")]
     public float stickTime = 5f;
-    public float StickTimeLeft => stickTimer > 0 ? stickTime - stickTimer : 0;
     public int maxBoxes = 8;
     public Pickup pickupPrefab;
     public Collider2D bottomWall;
@@ -23,7 +22,38 @@ public class ChainControl : MonoBehaviour
     Collider2D stuckWall;
     Vector2[] stickPoints;
 
-    void Start() { Time.timeScale = 0; }
+    struct SpringSetup
+    {
+        public int back;
+        public float distance, frequency, damping;
+        public Vector2 anchor, connectedAnchor;
+        public bool collide;
+    }
+    List<SpringSetup> springs = new List<SpringSetup>();
+
+    public float StickTimeLeft => stickTimer > 0 ? stickTime - stickTimer : 0;
+
+    void Start()
+    {
+        // remember how the original last box is sprung
+        foreach (SpringJoint2D s in boxes[boxes.Count - 1].GetComponents<SpringJoint2D>())
+        {
+            if (!s.enabled || s.connectedBody == null) continue;
+
+            springs.Add(new SpringSetup
+            {
+                back = boxes.Count - 1 - boxes.IndexOf(s.connectedBody.gameObject),
+                distance = s.distance,
+                frequency = s.frequency,
+                damping = s.dampingRatio,
+                anchor = s.anchor,
+                connectedAnchor = s.connectedAnchor,
+                collide = s.enableCollision
+            });
+        }
+
+        Time.timeScale = 0;
+    }
 
     void Update()
     {
@@ -43,7 +73,6 @@ public class ChainControl : MonoBehaviour
             rewarded = false;
         }
 
-        // count only while stuck, one reward per stick, one pickup at a time
         if (stuckWall != null && !rewarded && pickup == null && boxes.Count < maxBoxes)
         {
             stickTimer += Time.deltaTime;
@@ -65,7 +94,6 @@ public class ChainControl : MonoBehaviour
             joint.dampingRatio = stuck ? 1f : 0.7f;
             joint.target = stuck ? (Vector2)stuckWall.transform.TransformPoint(stickPoints[i]) : mouse;
 
-            // cyan slowly turns green as the timer fills
             boxes[i].GetComponent<SpriteRenderer>().color =
                 stuck ? Color.Lerp(Color.cyan, Color.green, stickTimer / stickTime)
                       : (i == 0 ? Color.yellow : Color.white);
@@ -91,27 +119,36 @@ public class ChainControl : MonoBehaviour
         Vector3 toMiddle = (bottomWall.transform.parent.position - last.transform.position).normalized;
 
         GameObject box = Instantiate(last, last.transform.position + toMiddle * spacing, Quaternion.identity);
+
         DistanceJoint2D link = box.GetComponent<DistanceJoint2D>();
+        link.autoConfigureDistance = false;
+        link.autoConfigureConnectedAnchor = false;
         link.connectedBody = last.GetComponent<Rigidbody2D>();
         link.distance = spacing;
-        link.autoConfigureConnectedAnchor = false;
         link.anchor = Vector2.zero;
         link.connectedAnchor = Vector2.zero;
 
-        SpringJoint2D[] originals = last.GetComponents<SpringJoint2D>();
-        SpringJoint2D[] copies = box.GetComponents<SpringJoint2D>();
-        for (int i = 0; i < originals.Length; i++)
+        // throw away the copied springs and build fresh ones
+        foreach (SpringJoint2D old in box.GetComponents<SpringJoint2D>())
         {
-            if (originals[i].connectedBody == null) continue;
-             // how many places ahead was the old box's spring connected?
-             int back = boxes.Count - 1 - boxes.IndexOf(originals[i].connectedBody.gameObject);
-             
-             copies[i].autoConfigureDistance = false;
-             copies[i].autoConfigureConnectedAnchor = false;
-             copies[i].connectedBody = boxes[boxes.Count - back].GetComponent<Rigidbody2D>();
-             copies[i].distance = originals[i].distance;
-             copies[i].connectedAnchor = originals[i].connectedAnchor;
+            old.enabled = false;
+            Destroy(old);
         }
+
+        foreach (SpringSetup s in springs)
+        {
+            SpringJoint2D joint = box.AddComponent<SpringJoint2D>();
+            joint.autoConfigureDistance = false;
+            joint.autoConfigureConnectedAnchor = false;
+            joint.connectedBody = boxes[Mathf.Max(0, boxes.Count - s.back)].GetComponent<Rigidbody2D>();
+            joint.distance = s.distance;
+            joint.frequency = s.frequency;
+            joint.dampingRatio = s.damping;
+            joint.anchor = s.anchor;
+            joint.connectedAnchor = s.connectedAnchor;
+            joint.enableCollision = s.collide;
+        }
+
         boxes.Add(box);
 
         if (stuckWall != null) StickToNearestWall();
