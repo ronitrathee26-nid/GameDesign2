@@ -805,9 +805,9 @@ DistanceJoint2D:
   m_AutoConfigureConnectedAnchor: 0
   m_Anchor: {x: 0, y: 0}
   m_ConnectedAnchor: {x: 0, y: 0}
-  m_AutoConfigureDistance: 1
+  m_AutoConfigureDistance: 0
   m_Distance: 0.79
-  m_MaxDistanceOnly: 1
+  m_MaxDistanceOnly: 0
 --- !u!257 &873582685
 TargetJoint2D:
   m_ObjectHideFlags: 0
@@ -1087,7 +1087,7 @@ Transform:
   m_GameObject: {fileID: 1209602006}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.91, y: 3.23, z: 0}
+  m_LocalPosition: {x: 5.25, y: 3.23, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1377,9 +1377,9 @@ DistanceJoint2D:
   m_AutoConfigureConnectedAnchor: 0
   m_Anchor: {x: 0, y: 0}
   m_ConnectedAnchor: {x: 0, y: 0}
-  m_AutoConfigureDistance: 1
+  m_AutoConfigureDistance: 0
   m_Distance: 0.79999995
-  m_MaxDistanceOnly: 1
+  m_MaxDistanceOnly: 0
 --- !u!257 &1349347591
 TargetJoint2D:
   m_ObjectHideFlags: 0
@@ -1549,6 +1549,7 @@ GameObject:
   - component: {fileID: 1455380419}
   - component: {fileID: 1455380420}
   - component: {fileID: 1455380421}
+  - component: {fileID: 1455380422}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1583,10 +1584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c4f5f6efe336d14ca931a4541406822, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainHealth
-  tail:
-  - {fileID: 873582676}
-  - {fileID: 1349347583}
-  - {fileID: 1989906025}
+  control: {fileID: 1455380421}
 --- !u!114 &1455380421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1604,8 +1602,32 @@ MonoBehaviour:
   - {fileID: 1989906025}
   - {fileID: 1349347583}
   - {fileID: 873582676}
+  walls:
+  - {fileID: 621372461}
+  - {fileID: 1404197133}
+  - {fileID: 2081385747}
+  - {fileID: 2019732211}
   limitX: 6.5
   limitY: 4.5
+  followForce: 150
+  stickForce: 600
+  stickTime: 2
+  maxBoxes: 8
+  pickupPrefab: {fileID: 3160514897153302375, guid: 187293e23081949428f66e628c63e6b3, type: 3}
+  bottomWall: {fileID: 2019732211}
+--- !u!114 &1455380422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455380418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed4ace5f5be647b08f417eeff78661a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunTimer
+  control: {fileID: 1455380421}
 --- !u!1 &1646135421
 GameObject:
   m_ObjectHideFlags: 0
@@ -2014,9 +2036,9 @@ DistanceJoint2D:
   m_AutoConfigureConnectedAnchor: 0
   m_Anchor: {x: 0, y: 0}
   m_ConnectedAnchor: {x: 0, y: 0}
-  m_AutoConfigureDistance: 1
+  m_AutoConfigureDistance: 0
   m_Distance: 0.79999995
-  m_MaxDistanceOnly: 1
+  m_MaxDistanceOnly: 0
 --- !u!257 &1989906033
 TargetJoint2D:
   m_ObjectHideFlags: 0
