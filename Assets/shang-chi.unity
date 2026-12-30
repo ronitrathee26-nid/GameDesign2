@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
   chain: {fileID: 1455380420}
-  speed: 6
+  speed: 8
 --- !u!50 &424577240
 Rigidbody2D:
   serializedVersion: 5
@@ -454,8 +454,8 @@ Transform:
   m_GameObject: {fileID: 424577238}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.92, y: -2.81, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalPosition: {x: -4.26, y: -3.15, z: 0}
+  m_LocalScale: {x: 0.82005, y: 0.82005, z: 0.82005}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -994,7 +994,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.02, y: -2.81, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1087,8 +1087,8 @@ Transform:
   m_GameObject: {fileID: 1209602006}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.25, y: 3.23, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalPosition: {x: 5.461, y: 3.441, z: 0}
+  m_LocalScale: {x: 1.9221, y: 1.9221, z: 1.9221}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1169,7 +1169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
   chain: {fileID: 1455380420}
-  speed: 5
+  speed: 2
 --- !u!1 &1349347583
 GameObject:
   m_ObjectHideFlags: 0
@@ -1609,7 +1609,7 @@ MonoBehaviour:
   - {fileID: 2019732211}
   limitX: 6.5
   limitY: 4.5
-  followForce: 150
+  followForce: 200
   stickForce: 600
   stickTime: 2
   maxBoxes: 8
@@ -1642,6 +1642,7 @@ GameObject:
   - component: {fileID: 1646135422}
   - component: {fileID: 1646135427}
   - component: {fileID: 1646135428}
+  - component: {fileID: 1646135429}
   m_Layer: 3
   m_Name: leader
   m_TagString: Box
@@ -1829,6 +1830,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowMouse
   joint: {fileID: 1646135427}
+--- !u!232 &1646135429
+DistanceJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646135421}
+  m_Enabled: 0
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_AutoConfigureDistance: 1
+  m_Distance: 3.207647
+  m_MaxDistanceOnly: 0
 --- !u!1 &1989906025
 GameObject:
   m_ObjectHideFlags: 0
