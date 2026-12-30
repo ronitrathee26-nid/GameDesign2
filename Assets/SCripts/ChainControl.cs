@@ -9,9 +9,6 @@ public class ChainControl : MonoBehaviour
     public ArenaShapes shapes;
     [HideInInspector] public Collider2D[] walls;
     public float followForce = 150f, stickForce = 600f;
-    public int attackLength = 5;
-    [HideInInspector] public bool attackReady;
-
 
     [Header("Pickup")]
     public float stickTime = 5f;
@@ -100,11 +97,7 @@ public class ChainControl : MonoBehaviour
 
             boxes[i].GetComponent<SpriteRenderer>().color =
                 stuck ? Color.Lerp(Color.cyan, Color.green, stickTimer / stickTime)
-<<<<<<< HEAD
                       : (attackReady ? Color.magenta : (i == 0 ? Color.yellow : Color.white));
-=======
-           : (attackReady ? Color.magenta : (i == 0 ? Color.yellow : Color.white));
->>>>>>> 1c1a132762bc3dbe9b6a432dc239cabb0529898c
         }
     }
 
