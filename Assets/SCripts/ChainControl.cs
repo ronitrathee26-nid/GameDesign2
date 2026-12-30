@@ -5,16 +5,22 @@ using UnityEngine.SceneManagement;
 
 public class ChainControl : MonoBehaviour
 {
-    public List<GameObject> boxes;    // leader, box 2, box 3, box 4
-    public Collider2D[] walls;
-    public float limitX = 6.5f, limitY = 4.5f;
+    public List<GameObject> boxes;
+    public ArenaShapes shapes;
+    [HideInInspector] public Collider2D[] walls;
     public float followForce = 150f, stickForce = 600f;
+    public int attackLength = 5;
+    [HideInInspector] public bool attackReady;
+
 
     [Header("Pickup")]
     public float stickTime = 5f;
     public int maxBoxes = 8;
     public Pickup pickupPrefab;
-    public Collider2D bottomWall;
+
+    [Header("Attack")]
+    public int attackLength = 5;
+    [HideInInspector] public bool attackReady;
 
     bool started, rewarded;
     float stickTimer;
@@ -35,7 +41,6 @@ public class ChainControl : MonoBehaviour
 
     void Start()
     {
-        // remember how the original last box is sprung
         foreach (SpringJoint2D s in boxes[boxes.Count - 1].GetComponents<SpringJoint2D>())
         {
             if (!s.enabled || s.connectedBody == null) continue;
@@ -80,8 +85,7 @@ public class ChainControl : MonoBehaviour
         }
 
         Vector2 mouse = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        mouse.x = Mathf.Clamp(mouse.x, -limitX, limitX);
-        mouse.y = Mathf.Clamp(mouse.y, -limitY, limitY);
+        mouse = shapes.KeepInside(mouse, 0.5f);
 
         for (int i = 0; i < boxes.Count; i++)
         {
@@ -96,27 +100,43 @@ public class ChainControl : MonoBehaviour
 
             boxes[i].GetComponent<SpriteRenderer>().color =
                 stuck ? Color.Lerp(Color.cyan, Color.green, stickTimer / stickTime)
-                      : (i == 0 ? Color.yellow : Color.white);
+<<<<<<< HEAD
+                      : (attackReady ? Color.magenta : (i == 0 ? Color.yellow : Color.white));
+=======
+           : (attackReady ? Color.magenta : (i == 0 ? Color.yellow : Color.white));
+>>>>>>> 1c1a132762bc3dbe9b6a432dc239cabb0529898c
         }
     }
 
     void SpawnPickup()
     {
-        Bounds b = bottomWall.bounds;
-        float size = pickupPrefab.transform.localScale.x;
-        Vector3 spot = new Vector3(Random.Range(b.min.x + 1, b.max.x - 1), b.max.y + size / 2 + 0.1f, 0);
+        Collider2D low = walls[0];
+        foreach (Collider2D w in walls)
+            if (w.transform.position.y < low.transform.position.y) low = w;
 
-        pickup = Instantiate(pickupPrefab, spot, Quaternion.identity, bottomWall.transform.parent);
+        float size = pickupPrefab.transform.localScale.x;
+        Vector2 spot = (Vector2)low.transform.position + shapes.Inward(low.transform) * (size / 2 + 0.3f);
+        spot = shapes.KeepInside(spot, size / 2 + 0.1f);
+
+        pickup = Instantiate(pickupPrefab, spot, Quaternion.identity, shapes.transform);
         pickup.control = this;
         rewarded = true;
         stickTimer = 0;
     }
 
+    public void OnShapeChanged()
+    {
+        if (Mouse.current.leftButton.isPressed && started) StickToNearestWall();
+        if (pickup != null) pickup.transform.position = shapes.KeepInside(pickup.transform.position, 0.6f);
+    }
+
     public void Grow()
     {
+        if (boxes.Count < 2) return;
+
         GameObject last = boxes[boxes.Count - 1];
         float spacing = last.GetComponent<DistanceJoint2D>().distance;
-        Vector3 toMiddle = (bottomWall.transform.parent.position - last.transform.position).normalized;
+        Vector3 toMiddle = (shapes.transform.position - last.transform.position).normalized;
 
         GameObject box = Instantiate(last, last.transform.position + toMiddle * spacing, Quaternion.identity);
 
@@ -128,7 +148,6 @@ public class ChainControl : MonoBehaviour
         link.anchor = Vector2.zero;
         link.connectedAnchor = Vector2.zero;
 
-        // throw away the copied springs and build fresh ones
         foreach (SpringJoint2D old in box.GetComponents<SpringJoint2D>())
         {
             old.enabled = false;
@@ -150,6 +169,7 @@ public class ChainControl : MonoBehaviour
         }
 
         boxes.Add(box);
+        if (boxes.Count >= attackLength) attackReady = true;
 
         if (stuckWall != null) StickToNearestWall();
     }
@@ -160,6 +180,7 @@ public class ChainControl : MonoBehaviour
 
         Destroy(boxes[boxes.Count - 1]);
         boxes.RemoveAt(boxes.Count - 1);
+        if (boxes.Count < attackLength) attackReady = false;
 
         if (boxes.Count == 1) Invoke(nameof(Restart), 1f);
     }
@@ -186,15 +207,11 @@ public class ChainControl : MonoBehaviour
         }
 
         Transform w = stuckWall.transform;
-        Vector2 wallSize = stuckWall.bounds.size;
-        bool flat = wallSize.x > wallSize.y;
-        Vector2 along = flat ? Vector2.right : Vector2.up;
+        Vector2 along = w.right;
         Vector2 center = w.position;
-        Vector2 toMiddle = (Vector2)w.parent.position - center;
-        Vector2 inward = flat ? new Vector2(0, Mathf.Sign(toMiddle.y))
-                              : new Vector2(Mathf.Sign(toMiddle.x), 0);
-        float thickness = flat ? wallSize.y : wallSize.x;
-        float length = flat ? wallSize.x : wallSize.y;
+        Vector2 inward = shapes.Inward(w);
+        float thickness = w.lossyScale.y;
+        float length = w.lossyScale.x;
 
         Vector2 a = boxes[0].transform.position;
         Vector2 b = boxes[boxes.Count - 1].transform.position;
